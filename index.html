@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />  
+<meta name="description" content="Bella's Matcha Delights - PWA for ordering premium matcha drinks and desserts" />
+<title>Bella's Matcha Delights</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #50f5b5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  header {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .logo {
+    width: 60px;
+    height: 60px;
+  }
+  .logo img {
+    width: 100%;
+    height: auto;
+  }
+  h1 {
+    font-size: 28px;
+    margin: 0;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
+  .content {
+    width: 100%;
+    max-width: 500px;
+    padding: 0 10px;
+    margin-bottom: 60px; /* Space for footer */
+  }
+
+  /* Profile Section */
+  .profile-section {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+    display: none; /* Hidden by default */
+  }
+  .profile-section h2 {
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 20px;
+  }
+  .profile-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+  }
+  .profile-field label {
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+  .profile-field input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+  .profile-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+  }
+  .profile-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .cancel-btn {
+    background-color: #f44336;
+    color: #fff;
+  }
+  .save-btn {
+    background-color: #4CAF50;
+    color: #fff;
+  }
+
+  /* Cart Section */
+  .cart-section {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+    display: none; /* Hidden by default */
+  }
+  .cart-section h2 {
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 20px;
+  }
+  .cart-section button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    background-color: #4CAF50;
+    color: #fff;
+    margin-top: 15px;
+  }
+
+  /* Top Picks Section */
+  .top-picks {
+    background: #fff;
+    border-radius: 15px 15px 0 0;
+    padding: 20px;
+    margin-top: 20px;
+    box-sizing: border-box;
+  }
+  .top-picks h3 {
+    margin-top: 0;
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+  }
+  .search-box {
+    display: flex;
+    margin-top: 15px;
+    justify-content: center;
+  }
+  .search-box input {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 20px 0 0 20px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+  }
+  .search-box button {
+    background: #f8f8f8;
+    border: none;
+    border-radius: 0 20px 20px 0;
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+  .search-box button img {
+    width: 20px;
+    height: 20px;
+  }
+  .product-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+    align-items: center;
+  }
+  .product-item {
+    display: flex;
+    background-color: #f8f8f8;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 350px;
+    min-height: 130px; 
+    align-items: center;
+    padding: 10px;
+  }
+  .product-item img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-right: 10px;
+  }
+  .product-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .price {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  button.add-btn, button.remove-btn {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .add-btn {
+    background-color: #4CAF50;
+    color: #fff;
+  }
+  .remove-btn {
+    background-color: #f44336;
+    color: #fff;
+  }
+  .product-name {
+    font-size: 14px;
+    color: #555;
+    font-weight: 600;
+    margin-top: 5px;
+    text-align: center;
+  }
+  /* Quantity display style */
+  .quantity {
+    font-size: 14px;
+    margin-left: 10px;
+  }
+  /* Bottom nav style */
+  .bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 500px;
+    padding: 10px 0;
+    background: #fff;
+    border-top: 1px solid #ddd;
+    position: fixed;
+    bottom: 0;
+  }
+  .bottom-nav button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 24px;
+  }
+  .nav-label {
+    font-size: 12px;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="logo.png" alt="Bella's Logo" class="logo" />
+  <h1>BELLA'S MATCHA DELIGHTS</h1>
+</header>
+
+<div class="profile-section" id="profileSection">
+  <h2>Edit Profile</h2>
+  <div class="profile-field">
+    <label for="name">Name</label>
+    <input type="text" id="name" placeholder="Enter your name"/>
+  </div>
+  <div class="profile-field">
+    <label for="phone">Phone</label>
+    <input type="text" id="phone" placeholder="Enter your phone"/>
+  </div>
+  <div class="profile-field">
+    <label for="address">Address</label>
+    <input type="text" id="address" placeholder="Enter your address"/>
+  </div>
+  <div class="profile-field">
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="Enter your email"/>
+  </div>
+  <div class="profile-buttons">
+    <button class="cancel-btn" onclick="cancelEdit()">Cancel</button>
+    <button class="save-btn" onclick="saveProfile()">Save</button>
+  </div>
+</div>
+
+<div class="cart-section" id="cartSection">
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+  <button onclick="checkout()">Checkout</button>
+</div>
+
+<div class="content">
+  <section class="top-picks">
+    <h3>Top Picks</h3>
+    <div class="search-box">
+      <input type="text" placeholder="Search" />
+      <button><img src="https://img.icons8.com/ios/24/000000/search--v1.png" alt="Search" /></button>
+    </div>
+    <div class="product-list" id="productList">
+      <div class="product-item" data-product-id="product1">
+        <img src="toppick1.jpg" alt="Matcha Strawberry Overload"/>
+        <div class="product-info">
+          <div class="price">₱ 129</div>
+          <div class="buttons">
+            <button class="remove-btn" onclick="updateCart('product1', -1)">-</button>
+            <span class="quantity" id="quantity-product1">0</span>
+            <button class="add-btn" onclick="updateCart('product1', 1)">+</button>
+          </div>
+          <div class="product-name">Matcha Strawberry Overload</div>
+        </div>
+      </div>
+      <div class="product-item" data-product-id="product2">
+        <img src="toppick2.jpg" alt="Matcha Frappe"/>
+        <div class="product-info">
+          <div class="price">₱ 99</div>
+          <div class="buttons">
+            <button class="remove-btn" onclick="updateCart('product2', -1)">-</button>
+            <span class="quantity" id="quantity-product2">0</span>
+            <button class="add-btn" onclick="updateCart('product2', 1)">+</button>
+          </div>
+          <div class="product-name">Matcha Frappe</div>
+        </div>
+      </div>
+      <div class="product-item" data-product-id="product3">
+        <img src="toppick3.jpg" alt="Strawberry Matcha Tiramisu" />
+        <div class="product-info">
+          <div class="price">₱ 149</div>
+          <div class="buttons">
+            <button class="remove-btn" onclick="updateCart('product3', -1)">-</button>
+            <span class="quantity" id="quantity-product3">0</span>
+            <button class="add-btn" onclick="updateCart('product3', 1)">+</button>
+          </div>
+          <div class="product-name">Strawberry Matcha Tiramisu</div>
+        </div>
+      </div>
+      <div class="product-item" data-product-id="product4">
+        <img src="toppick4.jpg" alt="Matcha Green Tea Latte" />
+        <div class="product-info">
+          <div class="price">₱ 109</div>
+          <div class="buttons">
+            <button class="remove-btn" onclick="updateCart('product4', -1)">-</button>
+            <span class="quantity" id="quantity-product4">0</span>
+            <button class="add-btn" onclick="updateCart('product4', 1)">+</button>
+          </div>
+          <div class="product-name">Matcha Green Tea Latte</div>
+        </div>
+      </div>
+      <div class="product-item" data-product-id="product5">
+        <img src="toppick5.jpg" alt="Matcha Ice Cream" />
+        <div class="product-info">
+          <div class="price">₱ 79</div>
+          <div class="buttons">
+            <button class="remove-btn" onclick="updateCart('product5', -1)">-</button>
+            <span class="quantity" id="quantity-product5">0</span>
+            <button class="add-btn" onclick="updateCart('product5', 1)">+</button>
+          </div>
+          <div class="product-name">Matcha Ice Cream</div>
+        </div>
+      </div>
+      <div class="product-item" data-product-id="product6">
+        <img src="toppick6.jpg" alt="Matcha Cheesecake" />
+        <div class="product-info">
+          <div class="price">₱ 139</div>
+          <div class="buttons">
+            <button class="remove-btn" onclick="updateCart('product6', -1)">-</button>
+            <span class="quantity" id="quantity-product6">0</span>
+            <button class="add-btn" onclick="updateCart('product6', 1)">+</button>
+          </div>
+          <div class="product-name">Matcha Cheesecake</div>
+        </div>
+      </div>
+      <div class="product-item" data-product-id="product7">
+        <img src="toppick7.jpg" alt="Matcha Chocolate Bar" />
+        <div class="product-info">
+          <div class="price">₱ 89</div>
+          <div class="buttons">
+            <button class="remove-btn" onclick="updateCart('product7', -1)">-</button>
+            <span class="quantity" id="quantity-product7">0</span>
+            <button class="add-btn" onclick="updateCart('product7', 1)">+</button>
+          </div>
+          <div class="product-name">Matcha Chocolate Bar</div>
+        </div>
+      </div>
+      <div class="product-item" data-product-id="product8">
+        <img src="toppick8.jpg" alt="Matcha Bubble Tea" />
+        <div class="product-info">
+          <div class="price">₱ 119</div>
+          <div class="buttons">
+            <button class="remove-btn" onclick="updateCart('product8', -1)">-</button>
+            <span class="quantity" id="quantity-product8">0</span>
+            <button class="add-btn" onclick="updateCart('product8', 1)">+</button>
+          </div>
+          <div class="product-name">Matcha Bubble Tea</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="bottom-nav">
+  <button onclick="showSection('home')">
+    🏠
+    <span class="nav-label">Home</span>
+  </button>
+  <button onclick="showSection('cart')">
+    🛒
+    <span class="nav-label">Cart</span>
+  </button>
+  <button onclick="showSection('profile')">
+    👤
+    <span class="nav-label">Profile</span>
+  </button>
+</div>
+
+<script>
+function saveProfile() {
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const address = document.getElementById('address').value;
+  const email = document.getElementById('email').value;
+  
+  const profile = { name, phone, address, email };
+  localStorage.setItem('userProfile', JSON.stringify(profile));
+  alert('Profile saved!');
+  showSection('home');
+}
+
+function cancelEdit() {
+  showSection('home');
+}
+
+function loadProfile() {
+  const profile = JSON.parse(localStorage.getItem('userProfile')) || {};
+  document.getElementById('name').value = profile.name || '';
+  document.getElementById('phone').value = profile.phone || '';
+  document.getElementById('address').value = profile.address || '';
+  document.getElementById('email').value = profile.email || '';
+}
+
+function updateCart(productId, change) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || {};
+  cart[productId] = (cart[productId] || 0) + change;
+  if (cart[productId] < 0) cart[productId] = 0;
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateQuantityDisplay(productId);
+}
+
+function updateQuantityDisplay(productId) {
+  const cart = JSON.parse(localStorage.getItem('cart')) || {};
+  document.getElementById(`quantity-${productId}`).textContent = cart[productId] || 0;
+}
+
+function loadCart() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || {};
+  Object.keys(cart).forEach(productId => {
+    updateQuantityDisplay(productId);
+  });
+}
+
+function showSection(section) {
+  const profileSection = document.getElementById('profileSection');
+  const content = document.querySelector('.content');
+  const cartSection = document.getElementById('cartSection');
+  
+  profileSection.style.display = 'none';
+  content.style.display = 'none';
+  cartSection.style.display = 'none';
+  
+  if (section === 'profile') {
+    profileSection.style.display = 'block';
+    loadProfile();
+  } else if (section === 'cart') {
+    cartSection.style.display = 'block';
+    loadCartView();
+  } else {
+    content.style.display = 'block';
+  }
+}
+
+function loadCartView() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || {};
+  const cartItems = document.getElementById('cartItems');
+  cartItems.innerHTML = '';
+  let total = 0;
+  const products = {
+    product1: { name: 'Matcha Strawberry Overload', price: 129 },
+    product2: { name: 'Matcha Frappe', price: 99 },
+    product3: { name: 'Strawberry Matcha Tiramisu', price: 149 },
+    product4: { name: 'Matcha Green Tea Latte', price: 109 },
+    product5: { name: 'Matcha Ice Cream', price: 79 },
+    product6: { name: 'Matcha Cheesecake', price: 139 },
+    product7: { name: 'Matcha Chocolate Bar', price: 89 },
+    product8: { name: 'Matcha Bubble Tea', price: 119 }
+  };
+  Object.keys(cart).forEach(id => {
+    if (cart[id] > 0) {
+      const item = products[id];
+      const itemTotal = item.price * cart[id];
+      total += itemTotal;
+      cartItems.innerHTML += `<div>${item.name} x ${cart[id]} = ₱ ${itemTotal}</div>`;
+    }
+  });
+  if (total === 0) {
+    cartItems.innerHTML = '<p>Your cart is empty.</p>';
+  } else {
+    cartItems.innerHTML += `<div><strong>Total: ₱ ${total}</strong></div>`;
+  }
+}
+
+function checkout() {
+  alert('Checkout not implemented yet.');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  loadCart();
+  showSection('home');
+});
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('serviceworker.js')
+    .then(function(registration) {
+      console.log('Service Worker registered with scope:', registration.scope);
+    })
+    .catch(function(error) {
+      console.log('Service Worker registration failed:', error);
+    });
+}
+</script>
+
+</body>
+</html>
